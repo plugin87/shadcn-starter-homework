@@ -97,6 +97,37 @@
   --semantic-border: #4b5563;
 }
 
+/*
+  Brand overrides — Momento "Homepage" (Figma node 5088-11199).
+  AUTHORIZED DEVIATION from the neutral kit (user-approved): this page uses
+  a lime + forest-green brand palette, not the kit's neutral scale.
+  Per-variable defs were unavailable (Figma MCP rate-limited), so these
+  hexes are best-match read from the full-page screenshot — NOT kit-synced.
+  Re-export from Figma and reconcile when MCP access is restored.
+  Loaded after the kit blocks so the cascade overrides --primary.
+*/
+:root {
+  --primary: #c5f955;            /* lime — primary CTAs, eyebrow badges */
+  --primary-foreground: #16281b; /* near-black green text on lime */
+  --brand: #33a35d;              /* medium emerald — app/dashboard accents */
+  --brand-foreground: #ffffff;
+  --brand-dark: #103a2c;         /* forest-green surfaces */
+  --brand-dark-foreground: #f4f7f4;
+  --brand-dark-muted: #9fbcae;   /* muted text/icons on forest green */
+  --brand-dark-border: rgb(255 255 255 / 0.12);
+}
+
+.dark {
+  --primary: #c5f955;
+  --primary-foreground: #16281b;
+  --brand: #33a35d;
+  --brand-foreground: #ffffff;
+  --brand-dark: #0d2f23;
+  --brand-dark-foreground: #f4f7f4;
+  --brand-dark-muted: #9fbcae;
+  --brand-dark-border: rgb(255 255 255 / 0.12);
+}
+
 @theme inline {
   /* Radius — kit/Tailwind v4 static scale (px → rem @16) */
   --radius-xs: 0.125rem; /* 2px  */
@@ -153,6 +184,14 @@
   --color-semantic-background: var(--semantic-background);
   --color-semantic-foreground: var(--semantic-foreground);
   --color-semantic-border: var(--semantic-border);
+
+  /* Momento brand (authorized deviation — see Brand overrides above) */
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-dark-foreground: var(--brand-dark-foreground);
+  --color-brand-dark-muted: var(--brand-dark-muted);
+  --color-brand-dark-border: var(--brand-dark-border);
 }
 
 @layer base {
